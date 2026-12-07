@@ -1,0 +1,1459 @@
+<!DOCTYPE html><html lang="en"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TOP HOOD — Hoodies for your era</title>
+  <meta name="description" content="Oversized and graphic hoodies in colours that match your mood. Free shipping over $75.">
+  <meta name="theme-color" content="#d9ff3f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧥</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #171717;
+      --paper: #f7f6f2;
+      --lime: #d9ff3f;
+      --muted: #77766f;
+      --line: #e4e2da;
+      --pop: #ff4fa3;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Bricolage Grotesque', Arial, Helvetica, sans-serif;
+    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+
+    .announcement {
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .1em;
+    }
+
+    header {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 5vw;
+      border-bottom: 1px solid var(--line);
+      background: rgba(247,246,242,.96);
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 27px;
+      font-weight: 1000;
+      letter-spacing: -.09em;
+      white-space: nowrap;
+    }
+    .logo span { color: #8ba600; }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 21px;
+    }
+    nav a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+    .cart-button {
+      padding: 10px 14px;
+      border: 1.5px solid var(--ink);
+      border-radius: 99px;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .cart-count {
+      display: inline-grid;
+      width: 21px;
+      height: 21px;
+      margin-left: 5px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--lime);
+      font-size: 11px;
+    }
+
+    .hero {
+      display: grid;
+      min-height: 440px;
+      grid-template-columns: 1fr .8fr;
+      align-items: center;
+      gap: 25px;
+      padding: 55px 8vw;
+      overflow: hidden;
+      background: var(--lime);
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 12px;
+      border: 1px solid var(--ink);
+      border-radius: 99px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 18px 0;
+      font-size: clamp(58px, 10vw, 115px);
+      font-weight: 1000;
+      letter-spacing: -.095em;
+      line-height: .82;
+    }
+    .hero p { max-width: 360px; line-height: 1.55; }
+    .hero-link {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 14px 19px;
+      border: 2px solid var(--ink);
+      border-radius: 99px;
+      background: var(--ink);
+      color: white;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .hero-link:hover { background: transparent; color: var(--ink); }
+
+    .hero-art {
+      position: relative;
+      display: grid;
+      width: min(100%, 410px);
+      height: 340px;
+      justify-self: center;
+      place-items: center;
+      overflow: hidden;
+      border: 7px solid rgba(255,255,255,.75);
+      border-radius: 14px;
+      background: linear-gradient(145deg, #173e75, #081b39);
+      box-shadow: 15px 18px 0 rgba(0,0,0,.12);
+      transform: rotate(3deg);
+    }
+    .hero-art::before {
+      position: absolute;
+      width: 230px;
+      height: 250px;
+      border-radius: 48% 48% 20% 20%;
+      background: linear-gradient(90deg, #121212 0 25%, #292929 25% 75%, #121212 75%);
+      box-shadow: 0 12px 30px #0008;
+      content: "";
+    }
+    .hero-art::after {
+      position: absolute;
+      top: 51px;
+      width: 110px;
+      height: 90px;
+      border: 17px solid #161616;
+      border-radius: 50% 50% 35% 35%;
+      background: #26364b;
+      content: "";
+    }
+    .hero-art span {
+      z-index: 1;
+      margin-top: 35px;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .16em;
+    }
+
+    main { padding: 62px 5vw 75px; }
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 1000;
+      letter-spacing: -.075em;
+    }
+    .section-head p { margin: 0 0 5px; color: var(--muted); font-size: 13px; }
+
+    .shop-tools {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter {
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      background: transparent;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .filter.active, .filter:hover {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #fff;
+    }
+    .price-filter {
+      display: flex;
+      min-width: 190px;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .price-filter input { width: 105px; accent-color: var(--ink); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .card { min-width: 0; }
+    .photo-wrap {
+      position: relative;
+      display: grid;
+      aspect-ratio: 4 / 4.3;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 9px;
+      background: #e4e1d8;
+    }
+    .photo-wrap:not(.has-image)::before {
+      position: absolute;
+      width: 58%;
+      height: 65%;
+      border-radius: 45% 45% 14% 14%;
+      background: linear-gradient(
+        90deg,
+        #151515 0 25%,
+        var(--hoodie, #252525) 25% 75%,
+        #151515 75%
+      );
+      box-shadow: 0 18px 25px #0003;
+      content: "";
+      transition: transform .25s;
+    }
+    .photo-wrap:not(.has-image)::after {
+      position: absolute;
+      top: 22%;
+      width: 28%;
+      height: 23%;
+      border: 15px solid #171717;
+      border-radius: 50% 50% 35% 35%;
+      background: #d2d0c8;
+      content: "";
+    }
+    .card:hover .photo-wrap:not(.has-image)::before { transform: scale(1.04); }
+    .photo-wrap.red { --hoodie: #e52938; }
+    .photo-wrap.blue { --hoodie: #2460c8; }
+    .photo-wrap.green { --hoodie: #238552; }
+    .photo-wrap.pink { --hoodie: #ed86ae; }
+    .photo-wrap.purple { --hoodie: #7854bd; }
+    .photo-wrap.black { --hoodie: #252525; }
+    .photo-wrap.colorblock::before {
+      background: linear-gradient(#141414 0 32%, #34363b 32% 89%, #111 89%);
+    }
+    .photo-wrap.duo::before {
+      width: 54%;
+      background: linear-gradient(90deg, #e52938 0 48%, #171717 48%);
+      transform: rotate(-7deg);
+    }
+    .product-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .badge {
+      position: absolute;
+      z-index: 1;
+      top: 12px;
+      left: 12px;
+      padding: 7px 10px;
+      border-radius: 99px;
+      background: var(--lime);
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .photo-caption {
+      position: absolute;
+      z-index: 1;
+      bottom: 14px;
+      color: white;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .16em;
+      text-shadow: 0 1px 6px #000;
+    }
+    .product-info {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+    }
+    .product-info h3 { margin: 0 0 5px; font-size: 15px; }
+    .product-info p { margin: 0; color: var(--muted); font-size: 12px; }
+    .price { font-size: 15px; font-weight: 900; white-space: nowrap; }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px 12px;
+      margin-top: 16px;
+    }
+    .option-label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+    select, .qty-input {
+      width: 100%;
+      min-height: 39px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: white;
+      color: var(--ink);
+      font-size: 12px;
+    }
+    .swatches { display: flex; align-items: center; gap: 10px; min-height: 39px; }
+    .swatch {
+      width: 23px;
+      height: 23px;
+      border: 2px solid white;
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px #aaa;
+    }
+    .swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ink); }
+    .swatch.red { background: #e52938; }
+    .swatch.blue { background: #2460c8; }
+    .swatch.green { background: #238552; }
+    .swatch.pink { background: #ed86ae; }
+    .swatch.purple { background: #7854bd; }
+    .swatch.black { background: #252525; }
+    .selected-color { color: var(--muted); font-size: 11px; }
+    .add-button {
+      width: 100%;
+      margin-top: 13px;
+      padding: 12px;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      background: var(--ink);
+      color: white;
+      font-size: 11px;
+      font-weight: 900;
+    }
+    .add-button:hover { background: var(--lime); color: var(--ink); }
+    .empty-results { grid-column: 1 / -1; padding: 50px; color: var(--muted); text-align: center; }
+
+    .vibe {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      align-items: center;
+      margin-top: 75px;
+      padding: 36px;
+      border-radius: 12px;
+      background: #eceae2;
+      scroll-margin-top: 130px;
+    }
+    .vibe h2 {
+      margin: 0 0 12px;
+      font-size: clamp(30px, 5vw, 50px);
+      letter-spacing: -.075em;
+    }
+    .vibe p { max-width: 470px; color: #555; line-height: 1.6; }
+    .vibe-points { display: grid; gap: 11px; }
+    .vibe-points div {
+      padding: 14px;
+      border: 1px solid #d7d5cc;
+      border-radius: 7px;
+      background: var(--paper);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 26px 5vw;
+      background: var(--ink);
+      color: white;
+    }
+    footer .logo { color: white; }
+    footer p { margin: 6px 0; color: #ccc; font-size: 11px; }
+
+    .admin-panel {
+      margin: 22px 5vw;
+      padding: 22px;
+      border: 2px dashed #aaa;
+      border-radius: 12px;
+      background: white;
+    }
+    .admin-panel[hidden],
+    .admin-panel form[hidden] { display: none; }
+    .admin-panel h2 { margin-top: 0; }
+    .admin-panel form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+    }
+    .admin-panel label {
+      display: grid;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 900;
+    }
+    .admin-panel input,
+    .admin-panel select {
+      width: 100%;
+      min-height: 40px;
+      padding: 9px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: white;
+    }
+    .admin-panel form button {
+      min-height: 42px;
+      padding: 11px 15px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--lime);
+      font-weight: 900;
+    }
+    .admin-panel #adminLogin { max-width: 400px; }
+    .admin-panel #adminMessage,
+    .admin-panel #loginMessage { margin: 0; font-size: 12px; }
+    .admin-products { margin-top: 20px; }
+    .admin-product {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+    }
+    .delete-product {
+      padding: 7px 10px;
+      border: 1px solid #d33;
+      border-radius: 5px;
+      background: white;
+      color: #b11;
+      font-weight: 800;
+    }
+
+    .overlay {
+      position: fixed;
+      z-index: 10;
+      inset: 0;
+      display: none;
+      justify-content: flex-end;
+      background: rgba(0,0,0,.45);
+    }
+    .overlay.open { display: flex; }
+    .drawer {
+      overflow-y: auto;
+      width: min(430px, 100%);
+      min-height: 100%;
+      padding: 24px;
+      background: var(--paper);
+    }
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 17px;
+      border-bottom: 1px solid var(--line);
+    }
+    .drawer-head h2 { margin: 0; font-size: 24px; }
+    .close {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: white;
+      font-size: 21px;
+    }
+    .cart-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+    .cart-item p { margin: 5px 0; color: var(--muted); font-size: 11px; }
+    .cart-actions { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+    .cart-actions button {
+      width: 25px;
+      height: 25px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: white;
+    }
+    .cart-actions .remove {
+      width: auto;
+      border: 0;
+      color: var(--muted);
+      background: transparent;
+      text-decoration: underline;
+    }
+    .total {
+      display: flex;
+      justify-content: space-between;
+      margin: 20px 0 10px;
+      font-weight: 900;
+    }
+    .checkout {
+      width: 100%;
+      padding: 14px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--lime);
+      font-weight: 900;
+    }
+    .note { color: var(--muted); font-size: 11px; text-align: center; }
+    .empty-cart { padding: 38px 8px; color: var(--muted); text-align: center; }
+    .checkout-form { display: grid; gap: 12px; padding-top: 18px; }
+    .checkout-form label { font-size: 11px; font-weight: 800; }
+    .checkout-form input {
+      display: block;
+      width: 100%;
+      margin-top: 6px;
+      padding: 11px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: white;
+    }
+
+    @media (max-width: 820px) {
+      nav { gap: 12px; }
+      nav a { font-size: 10px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero { padding-right: 5vw; padding-left: 5vw; }
+    }
+    @media (max-width: 600px) {
+      header { flex-wrap: wrap; padding: 13px 5vw; }
+      nav { order: 3; width: 100%; overflow-x: auto; padding: 3px 0; }
+      nav a { font-size: 10px; }
+      .hero { grid-template-columns: 1fr; padding-top: 42px; }
+      .hero-art { width: 80%; height: 250px; }
+      main { padding-top: 42px; }
+      .section-head { align-items: start; flex-direction: column; }
+      .shop-tools { align-items: stretch; flex-direction: column; }
+      .price-filter { justify-content: flex-start; }
+      .grid { gap: 24px 12px; }
+      .product-info { flex-direction: column; }
+      .options { grid-template-columns: 1fr; }
+      .vibe { grid-template-columns: 1fr; padding: 24px; }
+      .admin-panel form { grid-template-columns: 1fr; }
+      footer { flex-direction: column; }
+    }
+
+    :focus-visible { outline: 3px solid var(--pop); outline-offset: 3px; }
+    .hero { position: relative; }
+    .sticker {
+      position: absolute; z-index: 2; padding: 9px 14px; border: 2px solid var(--ink);
+      border-radius: 99px; background: var(--pop); color: #fff; font-size: 12px; font-weight: 800;
+      box-shadow: 3px 4px 0 var(--ink); animation: bob 3.2s ease-in-out infinite;
+    }
+    .sticker.s1 { top: 14%; right: 6%; transform: rotate(8deg); }
+    .sticker.s2 { bottom: 12%; right: 38%; background: #fff; color: var(--ink); transform: rotate(-6deg); animation-delay: -1.6s; }
+    @keyframes bob { 50% { translate: 0 -8px; } }
+    .ticker { overflow: hidden; border-block: 2px solid var(--ink); background: var(--ink); color: var(--lime); }
+    .ticker-track { display: flex; width: max-content; animation: slide 28s linear infinite; }
+    .ticker span { padding: 14px 26px; font-size: 15px; font-weight: 800; white-space: nowrap; }
+    .ticker span::after { margin-left: 52px; color: var(--pop); content: "✦"; }
+    @keyframes slide { to { transform: translateX(-50%); } }
+    .perks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 60px; }
+    .perks div { padding: 18px; border: 1.5px solid var(--ink); border-radius: 14px; background: #fff; }
+    .perks strong { display: block; margin-bottom: 4px; font-size: 16px; }
+    .perks p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .card { transition: transform .2s; }
+    .card:hover { transform: translateY(-4px); }
+    .photo-wrap { border-radius: 18px; }
+    .heart {
+      position: absolute; z-index: 2; top: 10px; right: 10px; width: 38px; height: 38px;
+      border: 0; border-radius: 50%; background: rgba(255,255,255,.9); font-size: 18px; line-height: 1;
+      transition: transform .15s;
+    }
+    .heart:active { transform: scale(.85); }
+    .heart[aria-pressed="true"] { background: var(--pop); color: #fff; }
+    .add-button, .checkout { border-radius: 99px; }
+    .section-block { margin-top: 85px; scroll-margin-top: 110px; }
+    .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .review { padding: 22px; border-radius: 18px; background: #fff; border: 1px solid var(--line); }
+    .review:nth-child(1) { background: var(--lime); }
+    .review:nth-child(3) { background: #ffd6e8; }
+    .review p { margin: 0 0 16px; font-size: 17px; font-weight: 700; line-height: 1.35; letter-spacing: -.02em; }
+    .review small { font-size: 12px; font-weight: 700; }
+    .faq { max-width: 760px; }
+    .faq details { border-bottom: 1.5px solid var(--ink); }
+    .faq summary { display: flex; justify-content: space-between; padding: 20px 0; font-size: 18px; font-weight: 800; cursor: pointer; list-style: none; }
+    .faq summary::after { content: "+"; font-size: 24px; line-height: 1; transition: transform .2s; }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq details p { margin: 0 0 20px; color: #555; line-height: 1.6; }
+    .drop {
+      display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: center;
+      padding: 44px; border-radius: 24px; background: var(--ink); color: #fff;
+    }
+    .drop h2 { margin: 0 0 10px; font-size: clamp(30px, 5vw, 50px); letter-spacing: -.06em; line-height: .95; }
+    .drop p { margin: 0; color: #bbb; line-height: 1.5; }
+    .drop form { display: flex; gap: 8px; }
+    .drop input { flex: 1; min-width: 0; padding: 14px 18px; border: 0; border-radius: 99px; }
+    .drop button { padding: 14px 20px; border: 0; border-radius: 99px; background: var(--lime); font-weight: 800; }
+    .drop .ok { margin-top: 10px; color: var(--lime); font-size: 13px; min-height: 1em; }
+    .toast {
+      position: fixed; z-index: 20; bottom: 22px; left: 50%; padding: 13px 20px; border-radius: 99px;
+      background: var(--ink); color: var(--lime); font-size: 13px; font-weight: 800;
+      transform: translate(-50%, 90px); transition: transform .25s;
+    }
+    .toast.show { transform: translate(-50%, 0); }
+    .foot-cols { display: flex; gap: 48px; flex-wrap: wrap; }
+    .foot-cols h4 { margin: 0 0 10px; font-size: 12px; color: var(--lime); }
+    .foot-cols a { display: block; margin: 6px 0; color: #ccc; font-size: 13px; text-decoration: none; }
+    .foot-cols a:hover { color: #fff; text-decoration: underline; }
+    .was { margin-right: 6px; color: var(--muted); font-weight: 400; }
+    .swatch:disabled { cursor: not-allowed; opacity: .35; background-image: linear-gradient(135deg, transparent 44%, #fff 44% 56%, transparent 56%); }
+    .add-button:disabled { border-color: var(--line); background: var(--line); color: var(--muted); cursor: not-allowed; }
+    .thanks { padding: 40px 6px; text-align: center; }
+    .thanks-emoji { font-size: 54px; }
+    .thanks h3 { margin: 10px 0 14px; font-size: 30px; letter-spacing: -.05em; }
+    .thanks p { margin: 0 0 12px; color: #444; line-height: 1.6; }
+    .head-actions { display: flex; gap: 8px; }
+    #musicBtn[aria-pressed="true"] { background: var(--lime); }
+    .card .photo-wrap, .card h3 { cursor: pointer; }
+    .about p { max-width: 640px; font-size: 18px; line-height: 1.6; }
+    .pdp { position: fixed; z-index: 8; inset: 0; overflow-y: auto; background: var(--paper); }
+    .pdp[hidden] { display: none; }
+    .pdp-inner { max-width: 1100px; margin: 0 auto; padding: 20px 5vw 70px; }
+    .pdp-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 44px; margin-top: 22px; }
+    .pdp-grid .photo-wrap { aspect-ratio: 1 / 1.05; }
+    .pdp-title { margin: 6px 0 10px; font-size: clamp(32px, 5vw, 54px); letter-spacing: -.06em; line-height: .95; }
+    .pdp-price { font-size: 26px; font-weight: 800; }
+    .pdp-info > p { max-width: 460px; color: #555; line-height: 1.6; }
+    .pdp-info ul { padding-left: 18px; line-height: 1.8; font-size: 14px; }
+    .pdp .options { grid-template-columns: 1fr 1fr; max-width: 460px; }
+    .pdp-buttons { display: flex; gap: 10px; max-width: 460px; margin-top: 14px; }
+    .pdp-buttons .add-button { margin: 0; }
+    .wish-btn { flex: none; padding: 0 18px; border: 1.5px solid var(--ink); border-radius: 99px; background: transparent; font-size: 12px; font-weight: 800; }
+    .wish-btn[aria-pressed="true"] { background: var(--pop); color: #fff; }
+    .related { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+    .related .card { cursor: pointer; }
+    .mini { width: 64px; flex: none; aspect-ratio: 1; border-radius: 10px; }
+    @media (max-width: 820px) { .pdp-grid { grid-template-columns: 1fr; gap: 22px; } .related { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .head-actions { gap: 5px; } .head-actions .cart-button { padding: 9px 11px; } }
+    @media (max-width: 820px) {
+      .reviews, .perks, .drop { grid-template-columns: 1fr; }
+      .sticker.s2 { display: none; }
+    }
+    @media (max-width: 600px) { .drop { padding: 28px 22px; } .drop form { flex-direction: column; } .sticker.s1 { top: 4%; } }
+    @media (prefers-reduced-motion: reduce) { .sticker, .ticker-track { animation: none; } html { scroll-behavior: auto; } }
+  </style>
+</head>
+
+<body>
+  <div class="announcement" id="announcement">FREE SHIPPING ON ORDERS OVER $75 ✦ PREVIEW SITE: CHECKOUT IS A DEMO</div>
+
+  <header>
+    <a class="logo" href="#home" >TOP <span>HOOD</span></a>
+    <nav aria-label="Shop navigation">
+      <a href="#shop" data-category="All">ALL TOP SELLERS</a>
+      <a href="#shop" data-category="Oversized">OVERSIZED</a>
+      <a href="#shop" data-category="Graphic">GRAPHIC</a>
+      <a href="#our-vibe">OUR VIBE</a>
+      <a href="#about">ABOUT</a>
+    </nav>
+    <div class="head-actions">
+      <button class="cart-button" id="musicBtn" type="button" aria-pressed="false" aria-label="Toggle soft music">♪</button>
+      <button class="cart-button" id="openWish" type="button" aria-label="Open wishlist">♡ <span class="cart-count" id="wishCount">0</span></button>
+      <button class="cart-button" id="openCart" type="button">
+        BAG <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div>
+      <span class="eyebrow">Your new everyday hoodie</span>
+      <h1>TOP<br>HOOD.</h1>
+      <p>Comfort on repeat. Find your fit, pick your colour, and make it yours.</p>
+      <a class="hero-link" href="#shop">SHOP TOP SELLERS ↗</a>
+    </div>
+    <span class="sticker s1">New drop 🔥</span>
+    <span class="sticker s2">Soft like a hug</span>
+    <div class="hero-art" aria-label="Illustration of a black hoodie">
+      <span>TOP HOOD</span>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Oversized fits</span><span>Pick your colour</span><span>Wear it your way</span><span>Comfort on repeat</span><span>Built for everyday</span><span>Hoodie season = all year</span><span>Oversized fits</span><span>Pick your colour</span><span>Wear it your way</span><span>Comfort on repeat</span><span>Built for everyday</span><span>Hoodie season = all year</span></div></div>
+
+  <main id="shop">
+    <div class="perks">
+      <div><strong>Free shipping $75+</strong><p>Fill your bag past $75 and delivery is on us.</p></div>
+      <div><strong>Pick your own colour</strong><p>Every hoodie comes in more than one shade. Switch it before you add.</p></div>
+      <div><strong>Made to be lived in</strong><p>Roomy, soft and easy to throw on for class, work or doing nothing.</p></div>
+    </div>
+    <div class="section-head">
+      <h2>Top sellers<span style="color:#91a900">.</span></h2>
+      <p>The hoodies everyone’s reaching for.</p>
+    </div>
+
+    <div class="shop-tools">
+      <div class="filters" aria-label="Filter by category">
+        <button class="filter active" data-filter="All" type="button">All styles</button>
+        <button class="filter" data-filter="Oversized" type="button">Oversized</button>
+        <button class="filter" data-filter="Graphic" type="button">Graphic</button>
+        <button class="filter" data-filter="Zip-up" type="button">Zip-up</button>
+        <button class="filter" data-filter="Cropped" type="button">Cropped</button>
+      </div>
+      <label class="price-filter">
+        Max price
+        <input id="maxPrice" type="range" min="40" max="100" value="100">
+        <span id="priceValue">$100</span>
+      </label>
+    </div>
+
+    <section class="grid" id="productGrid" aria-label="Hoodie products"></section>
+
+    <section class="vibe" id="our-vibe">
+      <div>
+        <span class="eyebrow">The TOP HOOD feeling</span>
+        <h2>Your fit.<br>Your rules.</h2>
+        <p>We make easy-to-wear hoodies for everyday plans, no plans, and everything in between. Pick a style, choose your colour, and wear it your way.</p>
+      </div>
+      <div class="vibe-points">
+        <div>✦ COMFORT-FIRST FITS</div>
+        <div>✦ COLOURS TO MATCH YOUR MOOD</div>
+        <div>✦ MADE FOR YOUR EVERYDAY ROTATION</div>
+      </div>
+    </section>
+
+    <section class="section-block" id="faq">
+      <div class="section-head"><h2>Quick answers<span style="color:#91a900">.</span></h2></div>
+      <div class="faq">
+        <details><summary>How does sizing run?</summary><p>Our hoodies have a relaxed fit. Take your usual size for a loose look, or go one down for something closer to the body.</p></details>
+        <details><summary>When is shipping free?</summary><p>On every order over $75. Under that, shipping is calculated at checkout.</p></details>
+        <details><summary>Can I change colour after adding to bag?</summary><p>Remove the item from your bag and add it again in the colour you want.</p></details>
+        <details><summary>How do I get in touch?</summary><p>Message us on Instagram or TikTok and we'll reply as soon as we can.</p></details>
+      </div>
+    </section>
+
+    <section class="section-block about" id="about">
+      <div class="section-head"><h2>About TOP HOOD<span style="color:#91a900">.</span></h2></div>
+      <p>TOP HOOD is all about one thing: a hoodie that feels good and looks like you. We keep it simple. Easy fits, colours with personality, and styles you can wear to class, to hang out, or to do absolutely nothing.</p>
+      <p>Pick your style, pick your colour, and make it yours. Found something you love? Tap the heart to save it for later.</p>
+    </section>
+  </main>
+
+  <div class="pdp" id="pdp" hidden>
+    <div class="pdp-inner">
+      <button class="cart-button" type="button" data-pdp-close>← Back to shop</button>
+      <div id="pdpBody"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div>
+      <a class="logo" href="#home">TOP <span>HOOD</span></a>
+      <p>Wear it your way.</p>
+      <p>© 2026 TOP HOOD</p>
+    </div>
+    <div class="foot-cols">
+      <div><h4>Shop</h4><a href="#shop">Top sellers</a><a href="#shop">Oversized</a><a href="#shop">Graphic</a></div>
+      <div><h4>Help</h4><a href="#faq">FAQ</a><a href="#our-vibe">Our vibe</a><a href="#about">About</a></div>
+      <div><h4>Follow</h4><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Contact</a></div>
+    </div>
+  </footer>
+  <div class="overlay" id="wishOverlay" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="wishTitle">
+      <div class="drawer-head"><h2 id="wishTitle">Your wishlist ♥</h2><button class="close" id="closeWish" type="button" aria-label="Close wishlist">×</button></div>
+      <div id="wishContents"></div>
+    </aside>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="overlay" id="overlay" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="drawer-head">
+        <h2 id="cartTitle">Your bag ✦</h2>
+        <button class="close" id="closeCart" type="button" aria-label="Close shopping bag">×</button>
+      </div>
+      <div id="cartContents"></div>
+    </aside>
+  </div>
+
+  <script>
+    const colourOptions = {
+      Red: { className: "red", hex: "#e52938" },
+      Blue: { className: "blue", hex: "#2460c8" },
+      Green: { className: "green", hex: "#238552" },
+      Pink: { className: "pink", hex: "#ed86ae" },
+      Purple: { className: "purple", hex: "#7854bd" },
+      Black: { className: "black", hex: "#252525" }
+    };
+
+    // ============================================================
+    //  EDIT THIS PART TO RUN YOUR SHOP
+    // ============================================================
+
+    // Limited-time offer. Set percent to 0 (or delete endsAt) to turn it off.
+    // endsAt format: "YYYY-MM-DDTHH:MM:SS" in the shopper's local time.
+    const OFFER = {
+      text: "LIMITED TIME: 15% OFF ALL HOODIES",
+      percent: 15,
+      endsAt: "2026-12-14T23:59:00"
+    };
+
+    // Each product:
+    //   price     normal price in dollars
+    //   colors    every colour you make for this hoodie
+    //   soldOut   colours that are out of stock right now (greyed out, can't be picked)
+    //   image     one photo for the whole product, e.g. "photos/duo.jpg"
+    //   images    OR one photo per colour, e.g. { Red: "photos/duo-red.jpg", Blue: "photos/duo-blue.jpg" }
+    //   badge     small label on the photo ("New", "Top seller"...)
+    //   category  must be "Oversized" or "Graphic" (that's what the filters use)
+    // Put photo files in a "photos" folder next to this file.
+    const products = [
+      {
+        id: 1,
+        name: "Dreamer Colourblock Hoodie",
+        category: "Graphic",
+        description: "Colourblock · relaxed fit",
+        price: 62,
+        style: "colorblock",
+        badge: "Top seller",
+        colors: ["Red", "Blue", "Green"],
+        soldOut: [],
+        defaultColor: "Red",
+        image: "",
+        images: {}
+      },
+      {
+        id: 2,
+        name: "Everyday Essential Hoodie",
+        category: "Oversized",
+        description: "Classic pullover · oversized",
+        price: 58,
+        style: "",
+        badge: "Fan favourite",
+        colors: ["Red", "Blue", "Green", "Black"],
+        soldOut: [],
+        defaultColor: "Red",
+        image: "",
+        images: {}
+      },
+      {
+        id: 3,
+        name: "Classic Duo Hoodie",
+        category: "Oversized",
+        description: "Two-piece look · relaxed fit",
+        price: 64,
+        style: "duo",
+        badge: "Best seller",
+        colors: ["Red", "Blue", "Green"],
+        soldOut: [],
+        defaultColor: "Red",
+        image: "",
+        images: {}
+      }
+      // To add a hoodie, copy one block above, add a comma, give it a new id, name and price.
+    ];
+
+    // 20 more hoodies. Each row: [id, name, category, description, price, badge, style, colours]
+    // category: Oversized, Graphic, Zip-up or Cropped. style: "", "colorblock" or "duo".
+    [
+      [4,"Midnight Zip Hoodie","Zip-up","Full zip · everyday layer",66,"New","",["Black","Blue","Green"]],
+      [5,"Cloud Soft Pullover","Oversized","Extra soft · drop shoulder",59,"New","",["Pink","Purple","Black"]],
+      [6,"Sunset Crop Hoodie","Cropped","Cropped · boxy fit",52,"Trending","",["Pink","Red","Purple"]],
+      [7,"Static Graphic Hoodie","Graphic","Front print · relaxed fit",68,"New","",["Black","Blue","Red"]],
+      [8,"Lo-Fi Zip-Up","Zip-up","Lightweight · easy to layer",63,"Fan favourite","",["Green","Black","Purple"]],
+      [9,"Drift Oversized Hoodie","Oversized","Slouchy · long sleeves",61,"Trending","",["Blue","Green","Black"]],
+      [10,"Pixel Pink Crop","Cropped","Cropped · cosy fit",54,"New","",["Pink","Black"]],
+      [11,"Night Shift Graphic","Graphic","Back print · relaxed fit",72,"Limited run","",["Black","Purple"]],
+      [12,"Matcha Zip Hoodie","Zip-up","Full zip · front pockets",65,"New","",["Green","Black"]],
+      [13,"Weekend Duo Hoodie","Oversized","Two-tone · relaxed fit",66,"Best seller","duo",["Red","Blue","Green"]],
+      [14,"Neon Block Hoodie","Graphic","Colourblock · extra loud",69,"Trending","colorblock",["Red","Green","Blue"]],
+      [15,"Soft Spot Crop Zip","Cropped","Cropped zip · soft feel",57,"New","",["Purple","Pink","Black"]],
+      [16,"Daydream Oversized","Oversized","Relaxed · everyday",56,"New","",["Purple","Blue","Pink"]],
+      [17,"Arcade Graphic Hoodie","Graphic","Retro print · relaxed fit",70,"Fan favourite","",["Blue","Red","Black"]],
+      [18,"Quiet Hours Zip","Zip-up","Minimal · full zip",62,"New","",["Black","Blue"]],
+      [19,"Cherry Crop Hoodie","Cropped","Cropped · boxy fit",53,"Trending","",["Red","Pink"]],
+      [20,"Gamer Fit Oversized","Oversized","Roomy · hood-up season",63,"Top pick","",["Black","Green","Purple"]],
+      [21,"Skyline Colourblock","Graphic","Colourblock · relaxed fit",74,"New","colorblock",["Blue","Black","Pink"]],
+      [22,"Cozy Club Zip-Up","Zip-up","Full zip · relaxed fit",68,"Best seller","",["Red","Green","Purple"]],
+      [23,"Late Night Duo","Graphic","Two-tone · relaxed fit",76,"Limited run","duo",["Red","Black","Blue"]]
+    ].forEach(([id, name, category, description, price, badge, style, colors]) =>
+      products.push({ id, name, category, description, price, badge, style, colors, soldOut: [], defaultColor: colors[0], image: "", images: {} }));
+
+    // ============================================================
+    //  END OF THE PART YOU EDIT
+    // ============================================================
+
+    function offerActive() {
+      return OFFER.percent > 0 && OFFER.endsAt && new Date(OFFER.endsAt) > new Date();
+    }
+    function priceOf(product) {
+      return offerActive() ? Math.round(product.price * (100 - OFFER.percent) / 100) : product.price;
+    }
+    let offerWasOn = null;
+    function updateBanner() {
+      const bar = document.getElementById("announcement");
+      const on = offerActive();
+      if (on) {
+        const ms = new Date(OFFER.endsAt) - new Date();
+        const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+        bar.textContent = `${OFFER.text} ✦ ENDS IN ${d ? d + "D " : ""}${h}H ${m}M`;
+      } else {
+        bar.textContent = "FREE SHIPPING ON ORDERS OVER $75 ✦ PREVIEW SITE: CHECKOUT IS A DEMO";
+      }
+      if (offerWasOn !== null && offerWasOn !== on) renderProducts();
+      offerWasOn = on;
+    }
+
+    let activeFilter = "All";
+    let bag = [];
+    let liked = new Set();
+    try { liked = new Set(JSON.parse(localStorage.getItem("th_wish") || "[]")); } catch (e) {}
+    let logoClicks = 0;
+    let logoClickTimer;
+
+    let toastTimer;
+    function toast(message) {
+      const el = document.getElementById("toast");
+      el.textContent = message;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
+    function renderProducts() {
+      const maxPrice = Number(document.getElementById("maxPrice").value);
+      const visible = products.filter(product =>
+        (activeFilter === "All" || product.category === activeFilter) &&
+        priceOf(product) <= maxPrice
+      );
+      const grid = document.getElementById("productGrid");
+
+      if (!visible.length) {
+        grid.innerHTML =
+          '<div class="empty-results">No products at this price. Try raising your max price ✦</div>';
+        return;
+      }
+
+      grid.innerHTML = visible.map(product => {
+        const availableColours = product.colors || ["Red"];
+        const out = product.soldOut || [];
+        const inStock = availableColours.filter(c => !out.includes(c));
+        const selectedColour = inStock.includes(product.defaultColor) ? product.defaultColor : (inStock[0] || availableColours[0]);
+        const img = (product.images && product.images[selectedColour]) || product.image;
+
+        return `
+          <article class="card" data-product="${product.id}">
+            <div class="photo-wrap ${escapeHTML(product.style || "")} ${(colourOptions[selectedColour] || {}).className || ""} ${img ? "has-image" : ""}">
+              ${img
+                ? `<img class="product-image" src="${escapeHTML(img)}" alt="${escapeHTML(product.name)}">`
+                : ""}
+              <button class="heart" type="button" data-heart="${product.id}" aria-label="Save ${escapeHTML(product.name)}" aria-pressed="${liked.has(product.id)}">${liked.has(product.id) ? "♥" : "♡"}</button>
+              <span class="badge">${escapeHTML(product.badge || "New")}</span>
+              <span class="photo-caption">TOP HOOD</span>
+            </div>
+
+            <div class="product-info">
+              <div>
+                <h3>${escapeHTML(product.name)}</h3>
+                <p>${escapeHTML(product.description || product.category)}</p>
+              </div>
+              <span class="price">${offerActive() ? `<s class="was">$${product.price}</s>` : ""}$${priceOf(product)}</span>
+            </div>
+
+            <div class="options">
+              <div>
+                <span class="option-label">Choose colour</span>
+                <div class="swatches">
+                  ${availableColours.map(name => {
+                    const colour = colourOptions[name];
+                    if (!colour) return "";
+                    return `
+                      <button type="button"
+                        class="swatch ${colour.className}"
+                        ${out.includes(name) ? "disabled title=\"Sold out\"" : ""}
+                        data-colour="${escapeHTML(name)}"
+                        aria-label="${escapeHTML(name)}${out.includes(name) ? " (sold out)" : ""}"
+                        aria-pressed="${name === selectedColour}">
+                      </button>
+                    `;
+                  }).join("")}
+                  <span class="selected-color">${escapeHTML(selectedColour)}</span>
+                </div>
+              </div>
+
+              <label>
+                <span class="option-label">Choose size</span>
+                <select class="size-select" aria-label="Choose size">
+                  <option>XS</option>
+                  <option>S</option>
+                  <option selected>M</option>
+                  <option>L</option>
+                  <option>XL</option>
+                  <option>XXL</option>
+                </select>
+              </label>
+
+              <label>
+                <span class="option-label">Quantity</span>
+                <input class="qty-input" type="number" min="1" max="20"
+                  value="1" aria-label="Quantity">
+              </label>
+            </div>
+
+            <button class="add-button" data-add="${product.id}" type="button" ${inStock.length ? "" : "disabled"}>
+              ${inStock.length ? `ADD TO BAG — $${priceOf(product)} ↗` : "SOLD OUT"}
+            </button>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function updatePriceSlider() {
+      const slider = document.getElementById("maxPrice");
+      const highestPrice = Math.max(100, ...products.map(product => product.price));
+      slider.max = highestPrice;
+
+      if (Number(slider.value) > highestPrice) slider.value = highestPrice;
+      document.getElementById("priceValue").textContent = "$" + slider.value;
+    }
+
+    function updateCount() {
+      document.getElementById("cartCount").textContent =
+        bag.reduce((total, item) => total + item.quantity, 0);
+    }
+
+    function openBag() {
+      renderBag();
+      document.getElementById("overlay").classList.add("open");
+      document.getElementById("overlay").setAttribute("aria-hidden", "false");
+    }
+
+    function closeBag() {
+      document.getElementById("overlay").classList.remove("open");
+      document.getElementById("overlay").setAttribute("aria-hidden", "true");
+    }
+
+    function renderBag() {
+      const target = document.getElementById("cartContents");
+
+      if (!bag.length) {
+        target.innerHTML = `
+          <div class="empty-cart">
+            Your bag is empty for now ✦<br><br>
+            Pick your favourite TOP HOOD style.
+          </div>
+        `;
+        return;
+      }
+
+      const subtotal = bag.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+      target.innerHTML = `
+        ${bag.map(item => `
+          <div class="cart-item">
+            <div>
+              <strong>${escapeHTML(item.name)}</strong>
+              <p>Size ${escapeHTML(item.size)} · ${escapeHTML(item.colour)} · $${item.price} each</p>
+              <div class="cart-actions">
+                <button type="button" data-change="-1" data-key="${escapeHTML(item.key)}" aria-label="Decrease quantity">−</button>
+                <span>${item.quantity}</span>
+                <button type="button" data-change="1" data-key="${escapeHTML(item.key)}" aria-label="Increase quantity">+</button>
+                <button type="button" class="remove" data-remove="${escapeHTML(item.key)}">Remove</button>
+              </div>
+            </div>
+            <strong>$${item.price * item.quantity}</strong>
+          </div>
+        `).join("")}
+
+        <div class="total">
+          <span>Subtotal</span>
+          <span>$${subtotal}</span>
+        </div>
+        <p class="note">Shipping and discounts are calculated at checkout.</p>
+        <button class="checkout" id="checkout" type="button">CHECK OUT ↗</button>
+      `;
+    }
+
+    function setFilter(filter) {
+      activeFilter = filter;
+      document.querySelectorAll(".filter").forEach(button => {
+        button.classList.toggle("active", button.dataset.filter === filter);
+      });
+      renderProducts();
+    }
+
+    document.querySelector(".filters").addEventListener("click", event => {
+      const button = event.target.closest("[data-filter]");
+      if (button) setFilter(button.dataset.filter);
+    });
+
+    document.querySelectorAll("nav [data-category]").forEach(link => {
+      link.addEventListener("click", () => setFilter(link.dataset.category));
+    });
+
+    document.getElementById("maxPrice").addEventListener("input", event => {
+      document.getElementById("priceValue").textContent = "$" + event.target.value;
+      renderProducts();
+    });
+
+    document.getElementById("productGrid").addEventListener("click", event => {
+      const heart = event.target.closest("[data-heart]");
+      if (heart) { toggleLike(Number(heart.dataset.heart)); return; }
+
+      const swatch = event.target.closest("[data-colour]");
+
+      if (swatch) {
+        const card = swatch.closest(".card");
+        card.querySelectorAll(".swatch").forEach(button => {
+          button.setAttribute("aria-pressed", button === swatch ? "true" : "false");
+        });
+        card.querySelector(".selected-color").textContent = swatch.dataset.colour;
+        const wrap0 = card.querySelector(".photo-wrap");
+        Object.values(colourOptions).forEach(c => wrap0.classList.remove(c.className));
+        wrap0.classList.add(colourOptions[swatch.dataset.colour].className);
+        const prod = products.find(item => item.id === Number(card.dataset.product));
+        const src = prod && prod.images && prod.images[swatch.dataset.colour];
+        if (src) {
+          const wrap = card.querySelector(".photo-wrap");
+          let im = wrap.querySelector(".product-image");
+          if (!im) { im = document.createElement("img"); im.className = "product-image"; im.alt = prod.name; wrap.prepend(im); }
+          im.src = src;
+          wrap.classList.add("has-image");
+        }
+        return;
+      }
+
+      const opener = event.target.closest(".photo-wrap, .product-info h3");
+      if (opener) { openProduct(Number(opener.closest(".card").dataset.product)); return; }
+
+      const addButton = event.target.closest("[data-add]");
+      if (!addButton) return;
+
+      const card = addButton.closest(".card");
+      const product = products.find(item => item.id === Number(addButton.dataset.add));
+      if (!product) return;
+
+      const colour = card.querySelector(".selected-color").textContent;
+      const size = card.querySelector(".size-select").value;
+      const quantity = Math.max(1, Math.min(20, Number(card.querySelector(".qty-input").value) || 1));
+      const key = `${product.id}-${colour}-${size}`;
+      const existing = bag.find(item => item.key === key);
+
+      if (existing) {
+        existing.quantity += quantity;
+      } else {
+        bag.push({
+          key,
+          id: product.id,
+          name: product.name,
+          price: priceOf(product),
+          colour,
+          size,
+          quantity
+        });
+      }
+
+      updateCount();
+      toast(`${product.name} added to your bag`);
+      addButton.textContent = "ADDED TO BAG ✓";
+      setTimeout(() => {
+        addButton.textContent = `ADD TO BAG — $${priceOf(product)} ↗`;
+      }, 1000);
+    });
+
+    document.getElementById("openCart").addEventListener("click", openBag);
+    document.getElementById("closeCart").addEventListener("click", closeBag);
+
+    document.getElementById("overlay").addEventListener("click", event => {
+      if (event.target.id === "overlay") closeBag();
+    });
+
+    document.getElementById("cartContents").addEventListener("click", event => {
+      const change = event.target.closest("[data-change]");
+      const remove = event.target.closest("[data-remove]");
+
+      if (change) {
+        const item = bag.find(entry => entry.key === change.dataset.key);
+        if (!item) return;
+
+        item.quantity += Number(change.dataset.change);
+        if (item.quantity <= 0) {
+          bag = bag.filter(entry => entry.key !== item.key);
+        }
+        updateCount();
+        renderBag();
+      }
+
+      if (remove) {
+        bag = bag.filter(entry => entry.key !== remove.dataset.remove);
+        updateCount();
+        renderBag();
+      }
+
+      if (event.target.id === "checkout") {
+        document.getElementById("cartContents").innerHTML = `
+          <form class="checkout-form" id="checkoutForm">
+            <p>Almost yours! Add your delivery details.</p>
+            <label>Email address
+              <input type="email" required placeholder="you@example.com">
+            </label>
+            <label>Full name
+              <input type="text" id="orderName" required placeholder="Your name">
+            </label>
+            <label>Shipping address
+              <input type="text" required placeholder="Street address">
+            </label>
+            <button class="checkout" type="submit">PLACE DEMO ORDER ↗</button>
+            <p class="note">Demo checkout only — no payment will be collected.</p>
+          </form>
+        `;
+      }
+    });
+
+    document.getElementById("cartContents").addEventListener("submit", event => {
+      if (event.target.id !== "checkoutForm") return;
+      event.preventDefault();
+      const first = document.getElementById("orderName").value.trim().split(" ")[0] || "friend";
+      bag = [];
+      updateCount();
+      document.getElementById("cartContents").innerHTML = `
+        <div class="thanks">
+          <div class="thanks-emoji">💚</div>
+          <h3>Thank you, ${escapeHTML(first)}!</h3>
+          <p>You just made our day. Every TOP HOOD is made for the days you want to feel comfy and fully yourself, and we're so happy you picked us.</p>
+          <p>Wear it loud, wear it proud, and tag us when you do. We can't wait to see your fit ✦</p>
+          <p class="note">This is a demo, so no payment was taken and no order was placed.</p>
+          <button class="checkout" type="button" id="backHome">Back to home</button>
+        </div>`;
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") { closeBag(); closeWish(); closeProduct(); }
+    });
+
+    // ---------- wishlist
+    function toggleLike(id) {
+      const on = !liked.has(id);
+      on ? liked.add(id) : liked.delete(id);
+      try { localStorage.setItem("th_wish", JSON.stringify([...liked])); } catch (e) {}
+      document.querySelectorAll(`[data-heart="${id}"]`).forEach(el => {
+        el.setAttribute("aria-pressed", on);
+        el.textContent = el.classList.contains("wish-btn") ? (on ? "♥ Saved" : "♡ Save") : (on ? "♥" : "♡");
+      });
+      document.getElementById("wishCount").textContent = liked.size;
+      renderWish();
+      toast(on ? "Saved to your wishlist" : "Removed from wishlist");
+    }
+    function imgFor(p, col) { return (p.images && p.images[col]) || p.image; }
+    function miniPhoto(p, col, cls) {
+      const img = imgFor(p, col);
+      return `<div class="photo-wrap ${cls} ${escapeHTML(p.style || "")} ${(colourOptions[col] || {}).className || ""} ${img ? "has-image" : ""}">${img ? `<img class="product-image" src="${escapeHTML(img)}" alt="${escapeHTML(p.name)}">` : ""}</div>`;
+    }
+    function renderWish() {
+      const items = [...liked].map(id => products.find(x => x.id === id)).filter(Boolean);
+      document.getElementById("wishContents").innerHTML = items.length ? items.map(p => `
+        <div class="cart-item"><div style="display:flex;gap:12px;align-items:center">
+          ${miniPhoto(p, p.defaultColor, "mini")}
+          <div><strong>${escapeHTML(p.name)}</strong><p>$${priceOf(p)}</p>
+            <div class="cart-actions"><button type="button" data-view="${p.id}" style="width:auto;padding:0 12px;border-radius:99px">View</button>
+            <button type="button" class="remove" data-unlike="${p.id}">Remove</button></div></div>
+        </div></div>`).join("") : '<div class="empty-cart">Nothing saved yet ♡<br><br>Tap the heart on any hoodie to save it here.</div>';
+    }
+    function openWish() { renderWish(); const o = document.getElementById("wishOverlay"); o.classList.add("open"); o.setAttribute("aria-hidden", "false"); }
+    function closeWish() { const o = document.getElementById("wishOverlay"); o.classList.remove("open"); o.setAttribute("aria-hidden", "true"); }
+    document.getElementById("openWish").addEventListener("click", openWish);
+    document.getElementById("closeWish").addEventListener("click", closeWish);
+    document.getElementById("wishOverlay").addEventListener("click", event => {
+      if (event.target.id === "wishOverlay") closeWish();
+      const view = event.target.closest("[data-view]"), un = event.target.closest("[data-unlike]");
+      if (view) { closeWish(); openProduct(Number(view.dataset.view)); }
+      if (un) toggleLike(Number(un.dataset.unlike));
+    });
+    document.getElementById("wishCount").textContent = liked.size;
+
+    // ---------- full-window product page
+    let pdp = { id: 0, col: "" };
+    function openProduct(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      const ok = p.colors.filter(c => !(p.soldOut || []).includes(c));
+      pdp = { id, col: ok.includes(p.defaultColor) ? p.defaultColor : (ok[0] || p.colors[0]) };
+      renderPdp();
+      const el = document.getElementById("pdp");
+      el.hidden = false; el.scrollTop = 0; document.body.style.overflow = "hidden";
+    }
+    function closeProduct() { document.getElementById("pdp").hidden = true; document.body.style.overflow = ""; }
+    function renderPdp() {
+      const p = products.find(x => x.id === pdp.id), out = p.soldOut || [];
+      const ok = p.colors.filter(c => !out.includes(c)), img = imgFor(p, pdp.col);
+      const related = products.filter(x => x.id !== p.id && x.category === p.category).slice(0, 4);
+      const on = liked.has(p.id);
+      document.getElementById("pdpBody").innerHTML = `
+        <div class="pdp-grid">
+          <div class="photo-wrap ${escapeHTML(p.style || "")} ${colourOptions[pdp.col].className} ${img ? "has-image" : ""}">
+            ${img ? `<img class="product-image" src="${escapeHTML(img)}" alt="${escapeHTML(p.name)}">` : ""}
+            <span class="badge">${escapeHTML(p.badge || "New")}</span><span class="photo-caption">TOP HOOD</span>
+          </div>
+          <div class="pdp-info">
+            <span class="eyebrow">${escapeHTML(p.category)}</span>
+            <h1 class="pdp-title">${escapeHTML(p.name)}</h1>
+            <div class="pdp-price">${offerActive() ? `<s class="was">$${p.price}</s>` : ""}$${priceOf(p)}</div>
+            <p>${escapeHTML(p.description)}. Comfort on repeat, made to wear your way.</p>
+            <span class="option-label">Colour: ${escapeHTML(pdp.col)}</span>
+            <div class="swatches">${p.colors.map(name => `<button type="button" class="swatch ${colourOptions[name].className}" data-pcol="${name}" ${out.includes(name) ? "disabled" : ""} aria-label="${name}${out.includes(name) ? " (sold out)" : ""}" aria-pressed="${name === pdp.col}"></button>`).join("")}</div>
+            <div class="options">
+              <label><span class="option-label">Size</span><select id="pdpSize">${["XS","S","M","L","XL","XXL"].map(z => `<option${z === "M" ? " selected" : ""}>${z}</option>`).join("")}</select></label>
+              <label><span class="option-label">Quantity</span><input class="qty-input" id="pdpQty" type="number" min="1" max="20" value="1"></label>
+            </div>
+            <div class="pdp-buttons">
+              <button class="add-button" type="button" data-padd ${ok.length ? "" : "disabled"}>${ok.length ? `ADD TO BAG — $${priceOf(p)} ↗` : "SOLD OUT"}</button>
+              <button class="wish-btn" type="button" data-heart="${p.id}" aria-pressed="${on}">${on ? "♥ Saved" : "♡ Save"}</button>
+            </div>
+            <ul><li>Relaxed, comfort-first fit</li><li>Free shipping on orders over $75</li><li>Checkout is a demo for now</li></ul>
+          </div>
+        </div>
+        <div class="section-head" style="margin-top:50px"><h2>You may also like</h2></div>
+        <div class="related">${related.map(x => `<div class="card" data-open="${x.id}">${miniPhoto(x, x.defaultColor, "").replace("photo-wrap", "photo-wrap rel")}<div class="product-info"><div><h3>${escapeHTML(x.name)}</h3></div><span class="price">$${priceOf(x)}</span></div></div>`).join("")}</div>`;
+    }
+    document.getElementById("pdp").addEventListener("click", event => {
+      const t = event.target;
+      if (t.closest("[data-pdp-close]")) return closeProduct();
+      const heart = t.closest("[data-heart]");
+      if (heart) return toggleLike(Number(heart.dataset.heart));
+      const open = t.closest("[data-open]");
+      if (open) { openProduct(Number(open.dataset.open)); document.getElementById("pdp").scrollTop = 0; return; }
+      const pc = t.closest("[data-pcol]");
+      if (pc) {
+        const size = document.getElementById("pdpSize").value, qty = document.getElementById("pdpQty").value;
+        pdp.col = pc.dataset.pcol; renderPdp();
+        document.getElementById("pdpSize").value = size; document.getElementById("pdpQty").value = qty;
+        return;
+      }
+      if (t.closest("[data-padd]")) {
+        const p = products.find(x => x.id === pdp.id);
+        const size = document.getElementById("pdpSize").value;
+        const quantity = Math.max(1, Math.min(20, Number(document.getElementById("pdpQty").value) || 1));
+        const key = `${p.id}-${pdp.col}-${size}`, existing = bag.find(i => i.key === key);
+        if (existing) existing.quantity += quantity;
+        else bag.push({ key, id: p.id, name: p.name, price: priceOf(p), colour: pdp.col, size, quantity });
+        updateCount();
+        toast(`${p.name} added to your bag`);
+      }
+    });
+    document.getElementById("cartContents").addEventListener("click", event => {
+      if (event.target.id === "backHome") {
+        closeBag(); closeWish(); closeProduct();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    // ---------- soft background music (made in the browser, no audio files)
+    let ac, master, chordTimer, bellTimer;
+    const CHORDS = [[261.63, 329.63, 392], [220, 261.63, 329.63], [174.61, 220, 261.63], [196, 246.94, 293.66]];
+    const BELLS = [523.25, 587.33, 659.25, 783.99, 880];
+    let chordIndex = 0;
+    function pad(freqs) {
+      const t = ac.currentTime;
+      freqs.forEach(f => [f / 2, f].forEach(freq => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = "sine"; o.frequency.value = freq;
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(.05, t + 2);
+        g.gain.linearRampToValueAtTime(0, t + 7);
+        o.connect(g).connect(master); o.start(t); o.stop(t + 7.2);
+      }));
+    }
+    function bell() {
+      const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+      o.type = "triangle"; o.frequency.value = BELLS[Math.floor(Math.random() * BELLS.length)];
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(.025, t + .03);
+      g.gain.exponentialRampToValueAtTime(.0001, t + 2.5);
+      o.connect(g).connect(master); o.start(t); o.stop(t + 2.6);
+    }
+    function setMusic(on) {
+      const btn = document.getElementById("musicBtn");
+      btn.setAttribute("aria-pressed", on);
+      btn.textContent = on ? "♪ On" : "♪";
+      if (on) {
+        if (!ac) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) { toast("Music isn't supported in this browser"); return; }
+          ac = new Ctx();
+          const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1400;
+          master = ac.createGain(); master.gain.value = 1;
+          master.connect(lp); lp.connect(ac.destination);
+        }
+        ac.resume();
+        pad(CHORDS[chordIndex++ % CHORDS.length]);
+        chordTimer = setInterval(() => pad(CHORDS[chordIndex++ % CHORDS.length]), 6000);
+        bellTimer = setInterval(() => { if (Math.random() < .7) bell(); }, 3000);
+      } else {
+        clearInterval(chordTimer); clearInterval(bellTimer);
+        if (ac) master.gain.setTargetAtTime(0, ac.currentTime, .3);
+        setTimeout(() => { if (ac && btn.getAttribute("aria-pressed") === "false") ac.suspend(); }, 1500);
+        if (ac) setTimeout(() => master.gain.value = 1, 1600);
+      }
+    }
+    document.getElementById("musicBtn").addEventListener("click", e => setMusic(e.currentTarget.getAttribute("aria-pressed") !== "true"));
+    setTimeout(() => toast("Tap ♪ for soft music"), 1500);
+
+    updatePriceSlider();
+    renderProducts();
+    updateBanner();
+    setInterval(updateBanner, 30000);
+  </script>
+
+
+</body></html>

@@ -4,43 +4,131 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ischitz | Portfolio</title>
+<meta name="description" content="Ischitz, a student developer from Delhi who turns ideas into working tools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  body{margin:0;font-family:system-ui,sans-serif;background:#0f1020;color:#fff;line-height:1.6}
-  header{text-align:center;padding:80px 20px;background:linear-gradient(135deg,#6a5cff,#ff5ca8)}
-  header h1{margin:0;font-size:2.5rem}
-  section{max-width:800px;margin:auto;padding:40px 20px}
-  h2{color:#ff8fc2}
-  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-  .card{background:#1b1c33;padding:20px;border-radius:14px}
-  a{color:#9db4ff}
-  footer{text-align:center;padding:30px;opacity:.6}
+:root{--bg:#050505;--panel:#121212;--line:#3a1f1c;--red:#d9604f;--text:#f4f1ef;--muted:#b9b2ae}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Poppins,system-ui,sans-serif;line-height:1.7}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;max-width:1100px;margin:auto;padding:22px 20px}
+.logo{font-weight:700;font-size:1.5rem;color:var(--red);text-decoration:none}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;font-weight:500;font-size:.95rem}
+nav ul a:hover{color:var(--red)}
+.hero{max-width:1100px;margin:auto;padding:30px 20px 70px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:50px;align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:50%;background:#000;position:relative;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.moon{position:absolute;width:82%;aspect-ratio:1;border-radius:50%;left:9%;top:8%;background:radial-gradient(circle at 70% 35%,#ff7a5f 0,#e8472f 45%,#b52f1f 100%)}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mark{position:absolute;inset:0;display:grid;place-items:center;font-size:5rem;font-weight:700;color:#050505;letter-spacing:-4px}
+h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.15;margin:0 0 8px}
+h1 span,h2 span{color:var(--red)}
+.role{font-size:clamp(1.3rem,3vw,1.9rem);font-weight:600;margin:0 0 18px}
+.lead{color:var(--muted);max-width:60ch;margin:0 0 26px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 26px;border:1.5px solid var(--red);border-radius:30px;text-decoration:none;font-weight:600;font-size:.95rem;transition:background .2s}
+.btn:hover,.btn.fill{background:var(--red);color:#050505}
+.btn.fill:hover{background:transparent;color:var(--text)}
+section{max-width:1100px;margin:auto;padding:60px 20px;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.7rem,4vw,2.3rem);margin:0 0 24px}
+.about{max-width:68ch;color:var(--muted)}
+.about p{margin:0 0 14px}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column}
+.card h3{margin:0 0 4px;font-size:1.25rem}
+.tag{color:var(--red);font-size:.85rem;font-weight:500;margin:0 0 12px}
+.card p{color:var(--muted);margin:0 0 20px;flex:1}
+.card .btn{align-self:flex-start}
+.skills{display:flex;flex-wrap:wrap;gap:12px;padding:0;list-style:none;margin:0}
+.skills li{border:1px solid var(--line);background:var(--panel);padding:8px 18px;border-radius:30px;font-size:.95rem}
+.contact p{color:var(--muted);max-width:60ch;margin:0 0 22px}
+footer{text-align:center;padding:30px 20px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:30px}.portrait{max-width:300px;margin:auto}nav ul{gap:14px}}
 </style>
 </head>
 <body>
-<header>
-  <h1>Hi, I'm Ischitz 👋</h1>
-  <p>Creator, builder, learner</p>
-</header>
+<nav>
+  <a class="logo" href="#home">Ischitz</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
 
-<section>
-  <h2>About me</h2>
-  <p>Write a few sentences about who you are and what you love doing.</p>
-</section>
-
-<section>
-  <h2>My projects</h2>
-  <div class="grid">
-    <div class="card"><h3>TimeNest</h3><p>A colourful productivity app for students.</p></div>
-    <div class="card"><h3>TOP HOOD</h3><p>A hoodie shop website.</p></div>
-    <div class="card"><h3>My First Song</h3><p>An original song I recorded myself.</p></div>
+<main id="home">
+  <div class="hero">
+    <div class="portrait">
+      <div class="moon"></div>
+      <div class="mark">I</div>
+      <img src="profile.jpg" alt="Portrait of Ischitz" onerror="this.remove()">
+    </div>
+    <div>
+      <h1>Hi, I'm <span>Ischitz</span></h1>
+      <p class="role">Student developer and idea builder</p>
+      <p class="lead">I'm a student in Delhi who turns ideas into tools people can actually use. I code, I understand AI, and I think about where technology is going next. I'm looking for a job or internship where I can learn and contribute.</p>
+      <div class="btns">
+        <a class="btn fill" href="#projects">See my work</a>
+        <a class="btn" href="#contact">Hire me</a>
+      </div>
+    </div>
   </div>
-</section>
 
-<section>
-  <h2>Contact</h2>
-  <p>Email: <a href="mailto:you@example.com">you@example.com</a></p>
-</section>
+  <section id="about">
+    <h2>About <span>me</span></h2>
+    <div class="about">
+      <p>I'm a student based in Delhi with a strong interest in coding and artificial intelligence. I enjoy taking an idea from a rough thought to a finished product that works.</p>
+      <p>I learn fast, I like solving real problems, and I'm eager to gain professional experience. If you have an opportunity for me, I would be grateful to work with you.</p>
+    </div>
+  </section>
 
-<footer>© 2026 Ischitz</footer>
+  <section id="projects">
+    <h2>My <span>projects</span></h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Ischitz Website</h3>
+        <p class="tag">Website</p>
+        <p>A website I designed and built, live on the internet.</p>
+        <a class="btn" href="https://theischitzthing.netlify.app" target="_blank" rel="noopener">Visit website</a>
+      </article>
+      <article class="card">
+        <h3>TOP HOOD</h3>
+        <p class="tag">Online shop for Gen Z</p>
+        <p>A hoodie brand store with product listings, prices, colour options and limited-time offers.</p>
+        <a class="btn" href="top-hood.html" target="_blank" rel="noopener">Open shop</a>
+      </article>
+      <article class="card">
+        <h3>TimeNest</h3>
+        <p class="tag">Android app</p>
+        <p>A colourful, free, ad-free time management app that helps students plan their day.</p>
+        <a class="btn" href="timenest.apk" download>Download APK</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>My <span>skills</span></h2>
+    <ul class="skills">
+      <li>HTML and CSS</li>
+      <li>JavaScript</li>
+      <li>Web design</li>
+      <li>App development</li>
+      <li>AI tools and prompting</li>
+      <li>Turning ideas into products</li>
+    </ul>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Let's <span>work together</span></h2>
+    <p>I'm open to jobs, internships and collaborations. Send me a message and I'll reply as soon as I can.</p>
+    <a class="btn fill" href="mailto:you@example.com">Email me</a>
+  </section>
+</main>
+
+<footer>© 2026 Ischitz. Built by me.</footer>
 </body>
 </html>
