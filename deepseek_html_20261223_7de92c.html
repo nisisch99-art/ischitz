@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ischitz — Builder. Websites, Apps & AI.</title>
+<meta name="description" content="Ischitz builds websites and Android apps with code, Python, SQL and AI. Based in Delhi. Open to internships and junior roles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f6f1e6;
+  --ink:#111111;
+  --orange:#ff6b1a;
+  --blue:#2456ff;
+  --yellow:#ffd23f;
+  --muted:#4a453d;
+  --shadow:6px 6px 0 var(--ink);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:Poppins,system-ui,sans-serif;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* ---------- NAV ---------- */
+nav{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:16px;flex-wrap:wrap;max-width:1180px;margin:auto;padding:20px;
+}
+.logo{
+  font-family:'Archivo Black',sans-serif;
+  font-size:1.6rem;letter-spacing:-1px;text-decoration:none;
+  background:var(--ink);color:var(--cream);
+  padding:4px 12px;border-radius:8px;
+  transform:rotate(-2deg);
+}
+nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{
+  text-decoration:none;font-weight:600;font-size:.9rem;
+  text-transform:uppercase;letter-spacing:.5px;
+}
+nav ul a:hover{color:var(--orange)}
+
+/* ---------- HERO ---------- */
+.hero{
+  max-width:1180px;margin:auto;padding:20px 20px 60px;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;
+  position:relative;
+}
+.kicker{
+  display:inline-block;font-weight:700;font-size:.8rem;letter-spacing:2px;
+  text-transform:uppercase;background:var(--yellow);
+  border:2px solid var(--ink);border-radius:999px;
+  padding:6px 16px;margin-bottom:18px;
+  box-shadow:3px 3px 0 var(--ink);
+}
+h1{
+  font-family:'Archivo Black',sans-serif;
+  font-size:clamp(3rem,9vw,6.5rem);
+  line-height:.95;letter-spacing:-3px;margin:0 0 12px;
+  text-transform:uppercase;
+}
+h1 .line2{
+  display:block;
+  color:var(--orange);
+  -webkit-text-stroke:2px var(--ink);
+  text-shadow:5px 5px 0 var(--ink);
+  transform:rotate(-1.5deg);
+  transform-origin:left center;
+}
+.lead{
+  font-size:clamp(1rem,1.6vw,1.2rem);font-weight:500;
+  max-width:46ch;margin:18px 0 26px;color:var(--muted);
+}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:14px 28px;border:2.5px solid var(--ink);border-radius:999px;
+  text-decoration:none;font-weight:700;font-size:.95rem;
+  background:var(--cream);color:var(--ink);
+  box-shadow:4px 4px 0 var(--ink);
+  transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.fill{background:var(--orange)}
+.btn.blue{background:var(--blue);color:#fff}
+
+/* hero right: sticker collage */
+.sticker-stack{position:relative;min-height:380px;display:grid;place-items:center}
+.blob{
+  position:absolute;width:78%;aspect-ratio:1;border-radius:50%;
+  background:var(--blue);border:3px solid var(--ink);
+  top:6%;left:10%;
+}
+.blob2{
+  position:absolute;width:46%;aspect-ratio:1;border-radius:50%;
+  background:var(--yellow);border:3px solid var(--ink);
+  bottom:4%;right:0;
+}
+.badge{
+  position:relative;z-index:2;
+  font-family:'Archivo Black',sans-serif;
+  font-size:clamp(1.6rem,3vw,2.4rem);line-height:1;
+  text-align:center;text-transform:uppercase;
+  background:var(--cream);border:3px solid var(--ink);
+  border-radius:22px;padding:22px 26px;
+  box-shadow:8px 8px 0 var(--ink);
+  transform:rotate(-3deg);
+}
+.badge span{display:block;color:var(--orange)}
+.badge small{display:block;font-family:Poppins,sans-serif;font-weight:600;font-size:.75rem;letter-spacing:1px;margin-top:10px}
+.star{
+  position:absolute;z-index:3;width:70px;height:70px;
+  background:var(--orange);
+  clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+  border:2px solid var(--ink);
+  top:0;right:6%;
+  transform:rotate(12deg);
+}
+
+/* stat strip */
+.stats{
+  max-width:1180px;margin:auto;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+  padding:0 20px 50px;
+}
+.stat{
+  background:#fff;border:2.5px solid var(--ink);border-radius:18px;
+  padding:18px 20px;box-shadow:var(--shadow);
+}
+.stat b{font-family:'Archivo Black',sans-serif;font-size:1.7rem;display:block;line-height:1}
+.stat span{font-size:.85rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+
+/* ---------- SECTIONS ---------- */
+section{max-width:1180px;margin:auto;padding:60px 20px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+h2{
+  font-family:'Archivo Black',sans-serif;
+  font-size:clamp(2rem,5vw,3.2rem);line-height:1;letter-spacing:-2px;
+  text-transform:uppercase;margin:0;
+}
+h2 em{font-style:normal;color:var(--orange);-webkit-text-stroke:1.5px var(--ink)}
+.sec-tag{
+  font-weight:700;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);
+}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px}
+.about-box{
+  background:#fff;border:2.5px solid var(--ink);border-radius:22px;
+  padding:28px;box-shadow:var(--shadow);
+}
+.about-box p{margin:0 0 14px;font-size:1.02rem}
+.about-box p:last-child{margin:0}
+.hi-box{
+  background:var(--blue);color:#fff;border:2.5px solid var(--ink);border-radius:22px;
+  padding:28px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.hi-box h3{font-family:'Archivo Black',sans-serif;font-size:1.6rem;line-height:1.05;margin:0 0 14px;text-transform:uppercase}
+.hi-box p{margin:0;font-weight:500;opacity:.95}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.card{
+  border:2.5px solid var(--ink);border-radius:24px;
+  padding:26px;background:#fff;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.card:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--ink)}
+.card.o{background:var(--orange)}
+.card.b{background:var(--blue);color:#fff}
+.card.y{background:var(--yellow)}
+.card h3{
+  font-family:'Archivo Black',sans-serif;
+  font-size:1.5rem;line-height:1.05;margin:0 0 6px;text-transform:uppercase;
+}
+.card .tag{
+  display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;margin:0 0 14px;
+  background:var(--ink);color:var(--cream);
+  padding:4px 10px;border-radius:999px;
+}
+.card p{flex:1;margin:0 0 18px;font-weight:500;font-size:.97rem}
+.card .btn{align-self:flex-start;background:#fff;color:var(--ink)}
+
+/* skills */
+.skills{
+  display:flex;flex-wrap:wrap;gap:12px;padding:0;list-style:none;margin:0;
+}
+.skills li{
+  font-weight:700;font-size:.9rem;text-transform:uppercase;letter-spacing:.5px;
+  background:#fff;border:2.5px solid var(--ink);border-radius:999px;
+  padding:10px 20px;box-shadow:3px 3px 0 var(--ink);
+}
+.skills li:nth-child(3n+1){background:var(--yellow)}
+.skills li:nth-child(3n+2){background:var(--orange)}
+.skills li:nth-child(3n+3){background:var(--blue);color:#fff}
+
+/* contact */
+.contact-box{
+  background:var(--ink);color:var(--cream);
+  border-radius:28px;padding:44px;
+  display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;
+  position:relative;overflow:hidden;
+}
+.contact-box::before{
+  content:"";position:absolute;width:320px;aspect-ratio:1;border-radius:50%;
+  background:var(--orange);top:-120px;right:-80px;opacity:.9;
+}
+.contact-box h2{position:relative;z-index:1;font-size:clamp(2rem,5vw,3.2rem)}
+.contact-box h2 em{color:var(--yellow);-webkit-text-stroke:0}
+.contact-box p{position:relative;z-index:1;margin:14px 0 0;max-width:44ch;color:#cfc8bd}
+.contact-actions{position:relative;z-index:1;display:flex;flex-direction:column;gap:12px}
+.email-line{
+  font-family:'Archivo Black',sans-serif;font-size:1.05rem;
+  color:var(--cream);text-decoration:none;border-bottom:2px dashed var(--orange);
+  padding-bottom:2px;word-break:break-all;
+}
+
+/* footer */
+footer{
+  max-width:1180px;margin:auto;padding:26px 20px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--muted);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;gap:40px}
+  .sticker-stack{min-height:300px;max-width:380px;margin:auto;width:100%}
+  .about-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+  .contact-box{padding:30px}
+}
+@media(max-width:520px){
+  h1{letter-spacing:-1.5px}
+  .btn{padding:12px 20px}
+  nav ul{gap:12px}
+  nav ul a{font-size:.78rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#home">ISCHITZ</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#skills">Stack</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main id="home">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <span class="kicker">Builder · Delhi · Open to work</span>
+      <h1>
+        I build
+        <span class="line2">websites &amp; apps</span>
+      </h1>
+      <p class="lead">
+        I'm Ischitz. I turn ideas into working products using code, Python, SQL and AI.
+        I learn fast, ship faster, and I'm looking for an internship or junior role where I can contribute from day one.
+      </p>
+      <div class="btns">
+        <a class="btn fill" href="#projects">See my work →</a>
+        <a class="btn" href="#contact">Hire me</a>
+      </div>
+    </div>
+
+    <div class="sticker-stack" aria-hidden="true">
+      <div class="star"></div>
+      <div class="blob"></div>
+      <div class="blob2"></div>
+      <div class="badge">
+        Ship it
+        <span>every week</span>
+        <small>CODE + AI + CURIOSITY</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><b>5</b><span>Projects shipped</span></div>
+    <div class="stat"><b>Python · SQL · JS</b><span>Core stack</span></div>
+    <div class="stat"><b>Web + Android</b><span>Platforms I build for</span></div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-head">
+      <h2>About <em>me</em></h2>
+      <span class="sec-tag">Who you're hiring</span>
+    </div>
+    <div class="about-grid">
+      <div class="about-box">
+        <p>I'm a student developer from Delhi with a strong interest in coding, AI, and building things that actually work. I like taking an idea from a rough thought to a live product.</p>
+        <p>I work with HTML, CSS and JavaScript on the web, Python and SQL for logic and data, and AI tools to move faster without skipping the understanding. I'm looking for a team where I can learn from real work and add value early.</p>
+      </div>
+      <div class="hi-box">
+        <h3>I don't just study tech — I ship it.</h3>
+        <p>Every project below is live or downloadable. Click through and judge the work, not the bio.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-head">
+      <h2>Selected <em>work</em></h2>
+      <span class="sec-tag">5 live builds</span>
+    </div>
+    <div class="projects">
+
+      <article class="card b">
+        <span class="tag">Web app · JavaScript</span>
+        <h3>Stippled Chess Club</h3>
+        <p>A playable chess web app built from scratch. Renders the board, handles piece movement and enforces legal moves in the browser.</p>
+        <a class="btn" href="https://nisisch99-art.github.io/stippled-chess-club/" target="_blank" rel="noopener">Play chess →</a>
+      </article>
+
+      <article class="card y">
+        <span class="tag">Android app · APK</span>
+        <h3>Media Player</h3>
+        <p>A native Android player for MP3 audio and MP4 video. Free, ad-free, and installable straight from the APK.</p>
+        <a class="btn" href="player.apk" download>Download APK →</a>
+      </article>
+
+      <article class="card o">
+        <span class="tag">Website</span>
+        <h3>Ischitz Website</h3>
+        <p>A personal site I designed and built from scratch, deployed live on the web. Covers layout, responsive design and deployment.</p>
+        <a class="btn" href="https://theischitzthing.netlify.app" target="_blank" rel="noopener">Visit site →</a>
+      </article>
+
+      <article class="card">
+        <span class="tag">Online shop</span>
+        <h3>TOP HOOD</h3>
+        <p>A Gen-Z hoodie storefront with product listings, prices, colour options and limited-time offers. Built solo, end to end.</p>
+        <a class="btn" href="top-hood.html" target="_blank" rel="noopener">Open shop →</a>
+      </article>
+
+      <article class="card">
+        <span class="tag">Android app</span>
+        <h3>TimeNest</h3>
+        <p>A colourful, free, ad-free time-management app that helps students plan their day. Shipped as an installable APK.</p>
+        <a class="btn" href="timenest.apk" download>Download APK →</a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-head">
+      <h2>My <em>stack</em></h2>
+      <span class="sec-tag">What I bring</span>
+    </div>
+    <ul class="skills">
+      <li>HTML &amp; CSS</li>
+      <li>JavaScript</li>
+      <li>Python</li>
+      <li>SQL</li>
+      <li>Web design</li>
+      <li>App development</li>
+      <li>AI tools &amp; prompting</li>
+      <li>Turning ideas into products</li>
+    </ul>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-box">
+      <div>
+        <h2>Let's <em>work</em> together</h2>
+        <p>Open to internships, junior roles and freelance builds. Tell me what you're trying to ship and I'll tell you how I can help.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="btn fill" href="https://mail.google.com/mail/?view=cm&to=ischitz10@gmail.com" target="_blank" rel="noopener">Email me →</a>
+        <a class="email-line" href="mailto:ischitz10@gmail.com">ischitz10@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>© 2026 Ischitz</span>
+  <span>Built by me — with code + AI</span>
+</footer>
+
+</body>
+</html>
